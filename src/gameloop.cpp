@@ -51,6 +51,9 @@ void GameLoop::init()
             bundled::___data_PuzzleScriptPlus_src_js_graphics_js,
             bundled::___data_PuzzleScriptPlus_src_js_graphics_js + bundled::___data_PuzzleScriptPlus_src_js_graphics_js_len), "graphics.js");
         js_context->eval(std::string(
+            bundled::___data_custom_antialias_js,
+            bundled::___data_custom_antialias_js + bundled::___data_custom_antialias_js_len), "antialias.js");
+        js_context->eval(std::string(
             bundled::___data_PuzzleScriptPlus_src_js_engine_js,
             bundled::___data_PuzzleScriptPlus_src_js_engine_js + bundled::___data_PuzzleScriptPlus_src_js_engine_js_len), "engine.js");
         js_context->eval(std::string(
@@ -73,6 +76,12 @@ void GameLoop::init()
         js_context->eval(std::string(
             bundled::___data_PuzzleScript_src_js_storagewrapper_js,
             bundled::___data_PuzzleScript_src_js_storagewrapper_js + bundled::___data_PuzzleScript_src_js_storagewrapper_js_len), "storagewrapper.js");
+        js_context->eval(std::string(
+            bundled::___data_PuzzleScript_src_js_bitvec_js,
+            bundled::___data_PuzzleScript_src_js_bitvec_js + bundled::___data_PuzzleScript_src_js_bitvec_js_len), "bitvec.js");
+        js_context->eval(std::string(
+            bundled::___data_PuzzleScript_src_js_level_js,
+            bundled::___data_PuzzleScript_src_js_level_js + bundled::___data_PuzzleScript_src_js_level_js_len), "level.js");
         js_context->eval(std::string(
             bundled::___data_PuzzleScript_src_js_globalVariables_js,
             bundled::___data_PuzzleScript_src_js_globalVariables_js + bundled::___data_PuzzleScript_src_js_globalVariables_js_len), "globalVariables.js");
@@ -106,6 +115,9 @@ void GameLoop::init()
         js_context->eval(std::string(
             bundled::___data_PuzzleScript_src_js_graphics_js,
             bundled::___data_PuzzleScript_src_js_graphics_js + bundled::___data_PuzzleScript_src_js_graphics_js_len), "graphics.js");
+        js_context->eval(std::string(
+            bundled::___data_custom_antialias_js,
+            bundled::___data_custom_antialias_js + bundled::___data_custom_antialias_js_len), "antialias.js");
         js_context->eval(std::string(
             bundled::___data_PuzzleScript_src_js_engine_js,
             bundled::___data_PuzzleScript_src_js_engine_js + bundled::___data_PuzzleScript_src_js_engine_js_len), "engine.js");

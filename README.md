@@ -99,12 +99,25 @@ The output will be `puzzlescript_libretro.so` which can be copied to your RetroA
 Mine is set to `~/.config/retroarch/cores/`. You also want to copy `puzzlescript_libretro.info` into your
 Core Info directory. Mine is set to `~/.config/retroarch/cores/`.
 
+### Updating the bundled JavaScript
+
+The `make` build uses `src/precompiled_bundled.h`, which holds the JavaScript the core runs as C arrays (the same
+format as `xxd -i`). After changing anything in `data/custom/`, `tools/font.js`, or bumping the `data/PuzzleScript` or
+`data/PuzzleScriptPlus` submodules, regenerate it and rebuild:
+
+    git submodule update --init
+    python3 tools/bundle_files.py --update-precompiled
+    make
+
+Only Python 3 is needed. The file list lives in `tools/bundle_files.py`, and the load order in `src/gameloop.cpp`.
+The engine files are bundled unmodified from the submodules. `tools/font.js` is the generated antialiased font (the
+"Anti-Aliased Font" core option); regenerate it with `tools/generate_font.py` only if you mean to change the font.
+
 ### Full build
 
 The full build uses several intermediate steps to translate and bundle JavaScript files into a header file to be included
-in the core. The antialiased font is also generated and included in the bundled files. You will need to do this
-type of build if you change any JavaScript files or change the custom font. The full build also supports compiling
-for ARM with Linaro toolchain and sysroot.
+in the core. The antialiased font is also generated and included in the bundled files. The full build also supports
+compiling for ARM with Linaro toolchain and sysroot. To only refresh the bundled JavaScript for `make`, see above.
 
 First install `gn` following instructions here:
 https://gn.googlesource.com/gn/
@@ -156,8 +169,11 @@ RetroArch to find the cores and PZ files.
 The basic idea is to take the actual PuzzleScript source files and interpret them using QuickJS in the core. Things like
 the `window`, `document`, and canvas functionality are stubbed out into native function calls to handle input and graphics.
 
-The only change I made to the PuzzleScript source files was to `graphics.js` to allow fonts of different sizes and to add
-antialiasing to the font colors.
+The PuzzleScript and PuzzleScriptPlus sources are used unmodified from their submodules. The changes needed to allow
+fonts of different sizes and to antialias the font colors live in `data/custom/antialias.js`, which is loaded right
+after `graphics.js`. It gives text glyphs a 5 color palette (background, foreground and three blends) and makes
+`canvasResize()` measure the glyph width from the font instead of assuming 5 pixels. Other overrides of the engines
+live in `data/custom/` too: `setup.js` and `postsetup.js` stub out the browser, and `overload.js` hooks `redraw()`.
 
 Much of the "stubbing" code was taken from Puzzlescript-Wrapper, huge shout out there:
 https://github.com/Narkhos/Puzzlescript-Wrapper

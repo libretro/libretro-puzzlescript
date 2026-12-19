@@ -62,10 +62,12 @@ action("generate_internal_data") {
     deps = [ ":generate_font" ]
     inputs = [
         "$target_gen_dir/custom/font.js",
+        "//data/custom/antialias.js",
         "//data/custom/main.js",
         "//data/custom/overload.js",
         "//data/custom/postsetup.js",
         "//data/custom/setup.js",
+        "//data/PuzzleScript/src/js/bitvec.js",
         "//data/PuzzleScript/src/js/colors.js",
         "//data/PuzzleScript/src/js/compiler.js",
         "//data/PuzzleScript/src/js/debug.js",
@@ -75,6 +77,7 @@ action("generate_internal_data") {
         "//data/PuzzleScript/src/js/globalVariables.js",
         "//data/PuzzleScript/src/js/graphics.js",
         "//data/PuzzleScript/src/js/inputoutput.js",
+        "//data/PuzzleScript/src/js/level.js",
         "//data/PuzzleScript/src/js/parser.js",
         "//data/PuzzleScript/src/js/riffwave.js",
         "//data/PuzzleScript/src/js/rng.js",

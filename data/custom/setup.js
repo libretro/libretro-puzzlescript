@@ -18,6 +18,8 @@ var window = {};
 var setInterval = window.setInterval = function (updateFunc, deltaTime) {}
 window.addEventListener = function(type, listener, useCapture) {};
 var setTimeout = window.setTimeout = function (updateFunc, deltaTime) {}
+// PuzzleScript drives its loop with requestAnimationFrame; main.js calls update() instead
+var requestAnimationFrame = window.requestAnimationFrame = function (callback) {}
 window.console = console;
 var localStorage = {};
 localStorage.removeItem = function (item) {
