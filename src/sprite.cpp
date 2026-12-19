@@ -96,24 +96,24 @@ void draw_partial(int index_destination, int index_source, int sx, int sy, int w
     // Compute clipped start and end ranges on source sprite
     int start_r{sy};
     int start_c{sx};
-    int end_r{sy + height};
-    int end_c{sx + width};
     if (dx < 0) {
+        start_c -= dx;
+        width += dx;
         dx = 0;
-        start_c += -dx;
     }
     if (dy < 0) {
+        start_r -= dy;
+        height += dy;
         dy = 0;
-        start_r += -dy;
     }
     if (height + dy > dst.height) {
         height = dst.height - dy;
-        end_r = sy + height;
     }
     if (width + dx > dst.width) {
         width = dst.width - dx;
-        end_c = sx + width;
     }
+    int end_r{start_r + height};
+    int end_c{start_c + width};
     // All addresses should be in bounds now
     for (int r = start_r, dr = dy; r < end_r; r++, dr++) {
         for (int c = start_c, dc = dx; c < end_c; c++, dc++) {
