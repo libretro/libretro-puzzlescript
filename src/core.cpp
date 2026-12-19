@@ -72,15 +72,27 @@ unsigned retro_api_version()
     return RETRO_API_VERSION;
 }
 
+// Cheats applied since the last reset, and before it. Frontends reset and
+// re-send every enabled cheat whenever any cheat changes, so a level skip
+// only fires for a cheat that was not already applied.
+std::map<unsigned, std::string> cheats_applied;
+std::map<unsigned, std::string> cheats_previous;
+
 void retro_cheat_reset()
 {
-    // Empty
+    cheats_previous = std::move(cheats_applied);
+    cheats_applied.clear();
 }
 
 void retro_cheat_set(unsigned index, bool enabled, const char *code)
 {
-    if (enabled) {
+    if (enabled && code) {
         std::string code_string(code);
+        bool already_applied{cheats_applied[index] == code_string || cheats_previous[index] == code_string};
+        cheats_applied[index] = code_string;
+        if (already_applied) {
+            return;
+        }
         if (code_string == "next") {
             event::push(event::Event(true, 'N'));
             debug_print("puzzlescript: Cheat: Next Level\n"); 
@@ -89,6 +101,9 @@ void retro_cheat_set(unsigned index, bool enabled, const char *code)
             event::push(event::Event(true, 'P'));
             debug_print("puzzlescript: Cheat: Previous Level\n");
         }
+    } else {
+        cheats_applied.erase(index);
+        cheats_previous.erase(index);
     }
 }
 
